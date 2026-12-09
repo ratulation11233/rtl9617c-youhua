@@ -85,4 +85,19 @@ else
   echo "跳过 qmodem：已存在"
 fi
 
+
+# ---- Lucky：核心 + LuCI 界面（仓库根下有两个包目录 lucky/ 与 luci-app-lucky/）----
+if [ ! -d "$PKG_DIR/lucky" ] || [ ! -d "$PKG_DIR/luci-app-lucky" ]; then
+  LUCKY_TMP="$(mktemp -d)/lucky-src"
+  if git clone --depth 1 https://github.com/gdy666/luci-app-lucky "$LUCKY_TMP" >/dev/null 2>&1; then
+    rm -rf "$PKG_DIR/lucky" "$PKG_DIR/luci-app-lucky"
+    cp -r "$LUCKY_TMP/lucky" "$PKG_DIR/lucky"
+    cp -r "$LUCKY_TMP/luci-app-lucky" "$PKG_DIR/luci-app-lucky"
+    rm -rf "$LUCKY_TMP"
+    echo "✅ lucky + luci-app-lucky -> $PKG_DIR"
+  else
+    echo "::warning::lucky 拉取失败，跳过"
+  fi
+fi
+
 echo "diy-part1.sh 完成（passwall / openclash 界面 + QModem feed）"
