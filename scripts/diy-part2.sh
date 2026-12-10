@@ -182,4 +182,15 @@ fi
 #   echo "::warning::未找到 scripts/overview-patch.py"
 # fi
 
+# 内核日志级别 4（屏蔽 rtl9617c_ni 读计数器的 INFO 刷屏，保留 ERR 用于排障）
+# 注意：TTL 串口上看不到 info/warning 级消息，dmesg/logread 中仍有
+mkdir -p files/etc/sysctl.d
+cat > files/etc/sysctl.d/99-printk.conf <<'PRINTK'
+# 抑制 rtl9617c_ni 每次读 hostpol 计数器的 printk 刷屏
+# 级别 4：保留 0-3（EMERG/ALERT/CRIT/ERR），屏蔽 4-7（WARN/NOTICE/INFO/DEBUG）
+# 注意：TTL 串口上看不到 info/warning 级消息，dmesg/logread 中仍有
+kernel.printk = 4 4 1 7
+PRINTK
+echo "✅ kernel.printk = 4（抑制 NI 驱动刷屏，保留错误级）"
+
 echo "🎉 diy-part2.sh 完成 (author=$FW_AUTHOR)"
