@@ -173,11 +173,13 @@ if [ -f "$OSREL_TPL" ]; then
   echo "✅ os-release 已同步"
 fi
 
-# 4. 概览页定制：架构+温度行 / DHCP IPv6 列 / IPv6 开关 / hwstat CGI
-if [ -f "$GITHUB_WORKSPACE/scripts/overview-patch.py" ]; then
-  python3 "$GITHUB_WORKSPACE/scripts/overview-patch.py" "$PWD" || echo "::warning::概览页补丁执行失败（不影响编译）"
-else
-  echo "::warning::未找到 scripts/overview-patch.py"
-fi
+# ==== 概览页定制已停用（用户要求先刷原生固件测 CPU）====
+# 需要恢复时取消下面整段的注释
+# # 4. 概览页定制：架构+温度行 / DHCP IPv6 列 / IPv6 开关 / hwstat CGI
+# if [ -f "$GITHUB_WORKSPACE/scripts/overview-patch.py" ]; then
+#   python3 "$GITHUB_WORKSPACE/scripts/overview-patch.py" "$PWD" || echo "::warning::概览页补丁执行失败（不影响编译）"
+# else
+#   echo "::warning::未找到 scripts/overview-patch.py"
+# fi
 
 echo "🎉 diy-part2.sh 完成 (author=$FW_AUTHOR)"
