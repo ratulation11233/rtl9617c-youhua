@@ -72,20 +72,6 @@ done <<EOF
 $PLUGINS
 EOF
 
-# ---- QModem：整个仓库作为 feed 拉取（多包子目录结构）----
-QMODEM_DIR="$PKG_DIR/qmodem-feed"
-if [ ! -d "$QMODEM_DIR/application/qmodem" ]; then
-  rm -rf "$QMODEM_DIR"
-  if git clone --depth 1 -b main https://github.com/FUjr/QModem.git "$QMODEM_DIR" >/dev/null 2>&1; then
-    echo "✅ qmodem feed -> $QMODEM_DIR"
-  else
-    echo "::warning::QModem 拉取失败，跳过"
-  fi
-else
-  echo "跳过 qmodem：已存在"
-fi
-
-
 # ---- Lucky：核心 + LuCI 界面（仓库根下有两个包目录 lucky/ 与 luci-app-lucky/）----
 if [ ! -d "$PKG_DIR/lucky" ] || [ ! -d "$PKG_DIR/luci-app-lucky" ]; then
   LUCKY_TMP="$(mktemp -d)/lucky-src"
@@ -100,4 +86,4 @@ if [ ! -d "$PKG_DIR/lucky" ] || [ ! -d "$PKG_DIR/luci-app-lucky" ]; then
   fi
 fi
 
-echo "diy-part1.sh 完成（passwall / openclash 界面 + QModem feed）"
+echo "diy-part1.sh 完成（passwall / openclash 界面）"
