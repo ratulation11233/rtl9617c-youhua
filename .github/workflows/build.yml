@@ -72,7 +72,7 @@ jobs:
       - name: Resolve matrix
         id: set
         env:
-          SELECTED: ${{ inputs.device || 'all' }}
+          SELECTED: ${{ inputs.device || 'pt1500-h10' }}  # 自动触发(push/schedule)默认只编 PT1500-H10；手动 dispatch 可用 inputs 选 all 或其它机型
         run: |
           set -euo pipefail
           ALL='[
